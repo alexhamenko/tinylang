@@ -1,0 +1,36 @@
+#!/usr/bin/env php
+<?php
+// bin/tinylang
+
+require_once __DIR__ . '/../bootstrap.php';
+// або для Composer:
+// require_once __DIR__ . '/../vendor/autoload.php';
+
+use TinyLang\TinyLang;
+
+$options = getopt('hdf:', ['help', 'debug', 'file:']);
+
+if (isset($options['h']) || isset($options['help'])) {
+    echo "TinyLang Interpreter\n\n";
+    echo "Використання:\n";
+    echo "  tinylang                    Інтерактивний режим (REPL)\n";
+    echo "  tinylang -f file.tl         Виконати файл\n";
+    echo "  tinylang --file=file.tl     Виконати файл\n";
+    echo "  tinylang -d -f file.tl      Debug режим\n";
+    echo "  tinylang -h, --help         Показати цю довідку\n";
+    exit(0);
+}
+
+$debug = isset($options['d']) || isset($options['debug']);
+$tinyLang = new TinyLang($debug);
+
+if (isset($options['f'])) {
+    $file = $options['f'];
+    $tinyLang->runFile($file);
+} elseif (isset($options['file'])) {
+    $file = $options['file'];
+    $tinyLang->runFile($file);
+} else {
+    // Інтерактивний режим
+    $tinyLang->repl();
+}
